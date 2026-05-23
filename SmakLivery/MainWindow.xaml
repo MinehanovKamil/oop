@@ -1,0 +1,59 @@
+<Window x:Class="SmakLivery.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Loaded="Window_Loaded"
+        Title="Магазин электроники" Height="560" Width="1000" WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Данные">
+                <MenuItem Header="Добавить устройство" Command="{Binding AddDeviceCommand}"/>
+                <MenuItem Header="Редактировать устройство" Command="{Binding EditDeviceCommand}"/>
+                <MenuItem Header="Удалить устройство" Command="{Binding DeleteDeviceCommand}"/>
+                <Separator/>
+                <MenuItem Header="Производители" Command="{Binding ManufacturersCommand}"/>
+                <Separator/>
+                <MenuItem Header="Обновить" Command="{Binding RefreshCommand}"/>
+            </MenuItem>
+        </Menu>
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10">
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox Width="250" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+            <Button Content="Найти" Command="{Binding SearchCommand}" Margin="6,0" Padding="10,4"/>
+            <Button Content="Сброс" Command="{Binding ClearSearchCommand}" Margin="0,0,16,0" Padding="10,4"/>
+            <TextBlock Text="Сортировка:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox Width="190" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" DisplayMemberPath="Title"/>
+            <Button Content="Применить" Command="{Binding RefreshCommand}" Margin="6,0" Padding="10,4"/>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <Button Content="Назад" Command="{Binding PrevPageCommand}" Padding="12,5" Margin="4"/>
+            <TextBlock Text="{Binding PageInfo}" VerticalAlignment="Center" Margin="12,0"/>
+            <Button Content="Вперёд" Command="{Binding NextPageCommand}" Padding="12,5" Margin="4"/>
+            <TextBlock Text="Записей на странице:" VerticalAlignment="Center" Margin="20,0,6,0"/>
+            <ComboBox Width="70" ItemsSource="{Binding PageSizes}" SelectedItem="{Binding PageSize}"/>
+        </StackPanel>
+
+        <ListView ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" Margin="10">
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Добавить" Command="{Binding PlacementTarget.DataContext.AddDeviceCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                    <MenuItem Header="Редактировать" Command="{Binding PlacementTarget.DataContext.EditDeviceCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                    <MenuItem Header="Удалить" Command="{Binding PlacementTarget.DataContext.DeleteDeviceCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                    <Separator/>
+                    <MenuItem Header="Обновить" Command="{Binding PlacementTarget.DataContext.RefreshCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                </ContextMenu>
+            </ListView.ContextMenu>
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="ID" DisplayMemberBinding="{Binding Id}" Width="60"/>
+                    <GridViewColumn Header="Модель" DisplayMemberBinding="{Binding Model}" Width="260"/>
+                    <GridViewColumn Header="Цена" DisplayMemberBinding="{Binding Price}" Width="120"/>
+                    <GridViewColumn Header="ID производителя" DisplayMemberBinding="{Binding ManufacturerId}" Width="130"/>
+                    <GridViewColumn Header="Страна" DisplayMemberBinding="{Binding Country}" Width="170"/>
+                    <GridViewColumn Header="Сайт" DisplayMemberBinding="{Binding Site}" Width="220"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </DockPanel>
+</Window>
